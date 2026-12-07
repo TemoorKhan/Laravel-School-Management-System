@@ -30,7 +30,7 @@
         body {
             margin: 0;
             background: #f3f4f8;
-            font-family: var(--font);
+          font-family: var(--font);
             color: var(--ink);
         }
 
@@ -38,8 +38,6 @@
             min-height: 100vh;
             display: flex;
         }
-
-        /* left panel: same dark navy as the panel sidebar */
         .login-side {
             flex: 0 0 42%;
             background: var(--navy);

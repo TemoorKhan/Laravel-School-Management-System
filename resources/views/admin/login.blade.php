@@ -10,100 +10,185 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="plugins/icheck-bootstrap/icheck-bootstrap.min.css">
     <link rel="stylesheet" href="dist/css/adminlte.min2167.css?v=3.2.0">
 
     <style>
+        :root {
+            --navy: #12162b;
+            --accent: #4252e0;
+            --accent-dark: #3543c4;
+            --ink: #1c2033;
+            --muted: #6b7280;
+            --font: 'Plus Jakarta Sans', 'Source Sans Pro', -apple-system, 'Segoe UI', sans-serif;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: #f1f5f9;
+            margin: 0;
+            background: #f3f4f8;
+            font-family: var(--font);
+            color: var(--ink);
         }
 
-        .login-box {
-            width: 390px;
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
         }
 
-        .login-card {
-            border: 0;
-            border-radius: 14px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-        }
-
-        .brand-logo {
-            display: inline-flex;
-            align-items: center;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #1e293b;
-        }
-
-        .brand-logo i {
-            width: 42px;
-            height: 42px;
-            background: #2563eb;
+        /* left panel: same dark navy as the panel sidebar */
+        .login-side {
+            flex: 0 0 42%;
+            background: var(--navy);
             color: #fff;
-            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2.5rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: .01em;
+        }
+
+        .brand-mark {
+            flex: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: var(--accent);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
-            margin-right: 10px;
+            margin-right: .7rem;
+            font-size: 1rem;
         }
 
-        .brand-logo span {
-            color: #2563eb;
+        .side-title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: .5rem;
         }
 
-        .input-group .form-control {
-            height: 44px;
-            border: 1.5px solid #e2e8f0;
-            border-right: 0;
-            border-radius: 8px 0 0 8px;
+        .side-note {
+            color: #9aa3c7;
+            margin: 0;
         }
 
-        .input-group .form-control:focus {
-            border-color: #2563eb;
-            box-shadow: none;
+        .side-foot {
+            color: #6b7396;
+            font-size: .85rem;
         }
 
-        .input-group-text {
-            background: #fff;
-            border: 1.5px solid #e2e8f0;
-            border-left: 0;
-            border-radius: 0 8px 8px 0;
-            color: #94a3b8;
+        /* right panel: the form */
+        .login-form-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
         }
 
-        .is-invalid .form-control,
-        .is-invalid .input-group-text {
-            border-color: #dc2626;
+        .form-box {
+            width: 100%;
+            max-width: 380px;
         }
 
-        .btn-login {
-            background: #2563eb;
-            border: 0;
-            border-radius: 8px;
-            height: 44px;
+        .form-box h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: .25rem;
+        }
+
+        .form-box .sub {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-box label {
             font-weight: 600;
+            font-size: .95rem;
+            margin-bottom: .3rem;
         }
 
-        .btn-login:hover {
-            background: #1d4ed8;
+        .form-box .form-control {
+            height: calc(2.5rem + 2px);
+            border-radius: 6px;
+        }
+
+        .form-box .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 .2rem rgba(66, 82, 224, .2);
+        }
+
+        .form-box .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            height: calc(2.5rem + 2px);
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .form-box .btn-primary:hover,
+        .form-box .btn-primary:focus {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+        }
+
+        .form-box .btn-primary:focus {
+            box-shadow: 0 0 0 .2rem rgba(66, 82, 224, .35);
+        }
+
+        /* phones: the dark panel becomes a slim top bar */
+        @media (max-width: 767px) {
+            .login-wrap {
+                flex-direction: column;
+            }
+
+            .login-side {
+                flex: none;
+                padding: 1.1rem 1.5rem;
+            }
+
+            .side-copy,
+            .side-foot {
+                display: none;
+            }
+
+            .login-form-side {
+                align-items: flex-start;
+                padding-top: 2rem;
+            }
         }
     </style>
 </head>
 
-<body class="hold-transition login-page">
+<body class="hold-transition">
+    <div class="login-wrap">
 
-    <div class="login-box">
-        <div class="card login-card p-3">
-            <div class="card-body">
-                <div class="text-center mb-2">
-                    <a href="#" class="brand-logo">
-                        <i class="fas fa-graduation-cap"></i>
-                        Campus<span>Core</span>
-                    </a>
-                </div>
-                <p class="text-center text-muted mb-4">Sign in to your admin account</p>
+        <div class="login-side">
+            <div class="brand">
+                <span class="brand-mark"><i class="fas fa-graduation-cap"></i></span>
+                CampusCore
+            </div>
+
+            <div class="side-copy">
+                <div class="side-title">Admin portal</div>
+                <p class="side-note">Sign in with your admin email.</p>
+            </div>
+
+            <div class="side-foot">&copy; {{ date('Y') }} CampusCore School Management</div>
+        </div>
+
+        <div class="login-form-side">
+            <div class="form-box">
+
+                <h2>Sign in</h2>
+                <p class="sub">Use your admin email and password.</p>
 
                 @if (session('error'))
                     <div class="alert alert-danger alert-dismissible fade show py-2" role="alert">
@@ -117,45 +202,40 @@
                 <form action="{{ route('admin.authenticate') }}" method="post">
                     @csrf
 
-                    <div class="mb-3">
-                        <div class="input-group @error('email') is-invalid @enderror">
-                            <input type="email" name="email" class="form-control" placeholder="Email"
-                                value="{{ old('email') }}" required autofocus>
-                            <div class="input-group-append">
-                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}"
+                            class="form-control @error('email') is-invalid @enderror" placeholder="Email" required
+                            autofocus>
                         @error('email')
-                            <small class="text-danger">{{ $message }}</small>
+                            <span class="invalid-feedback d-block">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    <div class="mb-3">
-                        <div class="input-group @error('password') is-invalid @enderror">
-                            <input type="password" name="password" class="form-control" placeholder="Password" required>
-                            <div class="input-group-append">
-                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password"
+                            class="form-control @error('password') is-invalid @enderror" placeholder="Password"
+                            required>
                         @error('password')
-                            <small class="text-danger">{{ $message }}</small>
+                            <span class="invalid-feedback d-block">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center mb-4">
-                        <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="remember" name="remember">
-                            <label class="form-check-label text-muted" for="remember">Remember me</label>
+                        <div class="icheck-primary">
+                            <input type="checkbox" id="remember" name="remember">
+                            <label for="remember" style="font-weight: 400;">Remember me</label>
                         </div>
                         <a href="#" class="text-muted small">Forgot password?</a>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-block btn-login">Sign In</button>
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
                 </form>
+
             </div>
         </div>
 
-        <p class="text-center text-muted small mt-3">&copy; {{ date('Y') }} CampusCore School Management</p>
     </div>
 
     <script src="plugins/jquery/jquery.min.js"></script>

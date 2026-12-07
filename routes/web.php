@@ -17,6 +17,9 @@ use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\TimeTableController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', function () {
+    return view('login_portal');
+});
 
 
 //Admin Routes
@@ -44,7 +47,7 @@ Route::resource('admin/feeStructure', FeeStructureController::class)->middleware
 
 // Admin.Student Routes
 Route::resource('admin/students', StudentController::class)->middleware('AdminAuth');
-Route::post('admin/students/status/{id}',[ StudentController::class,'status'])->name('student.status')->middleware('AdminAuth');
+Route::post('admin/students/status/{id}', [StudentController::class, 'status'])->name('student.status')->middleware('AdminAuth');
 
 
 // Admin.Student Fee Routes
