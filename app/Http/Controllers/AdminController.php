@@ -18,11 +18,15 @@ class AdminController extends Controller
     }
     public function register(Request $request)
     {
-        $user = User::create([
-            'name' => 'admin',
+        $user = User::updateOrCreate([
+
             'email' => 'admin@gmail.com',
+
+        ], [
+            'name' => 'admin',
             'role' => 'admin',
             'password' => 'admin',
+
         ]);
     }
     public function authenticate(Request $request)
@@ -52,10 +56,10 @@ class AdminController extends Controller
         $students = User::where('role', 'student')->count();
         $teachers = Teacher::where('role', 'teacher')->count();
         $classes = Classes::count();
-$feeCollected = StudentFee::whereBetween('created_at', [
-    now()->startOfMonth(),
-    now()->endOfMonth(),
-])->sum('paid_amount');
+        $feeCollected = StudentFee::whereBetween('created_at', [
+            now()->startOfMonth(),
+            now()->endOfMonth(),
+        ])->sum('paid_amount');
         $recentPayments = StudentFee::with('student')->latest('id')->take(3)->get();
         $annoucements = Announcement::latest('id')->take(3)->get();
 
